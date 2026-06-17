@@ -1,0 +1,780 @@
+@import 'tailwindcss' source(none);
+
+/* Scan hanya views admin dan layout admin */
+@source '../../resources/views/admin/**/*.blade.php';
+@source '../../resources/views/layouts/admin.blade.php';
+@source '../../resources/views/components/admin/**/*.blade.php';
+@source '../../resources/js/tailadmin.js';
+/* Scan PHP Enums agar class dinamis (badge colors, dll) ikut di-generate */
+@source '../../app/Enums/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    /* ── Font ── */
+    --font-outfit: Outfit, sans-serif;
+
+    /* ── Breakpoints ── */
+    --breakpoint-2xsm: 375px;
+    --breakpoint-xsm: 425px;
+    --breakpoint-3xl: 2000px;
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+    --breakpoint-2xl: 1536px;
+
+    /* ── Typography ── */
+    --text-title-2xl: 72px;
+    --text-title-2xl--line-height: 90px;
+    --text-title-xl: 60px;
+    --text-title-xl--line-height: 72px;
+    --text-title-lg: 48px;
+    --text-title-lg--line-height: 60px;
+    --text-title-md: 36px;
+    --text-title-md--line-height: 44px;
+    --text-title-sm: 30px;
+    --text-title-sm--line-height: 38px;
+    --text-theme-xl: 20px;
+    --text-theme-xl--line-height: 30px;
+    --text-theme-sm: 14px;
+    --text-theme-sm--line-height: 20px;
+    --text-theme-xs: 12px;
+    --text-theme-xs--line-height: 18px;
+
+    /* ── Colors ── */
+    --color-current: currentColor;
+    --color-transparent: transparent;
+    --color-white: #ffffff;
+    --color-black: #101828;
+
+    /* Brand = Merah #E63946 */
+    --color-brand-25:  #fff5f5;
+    --color-brand-50:  #ffecec;
+    --color-brand-100: #ffd5d7;
+    --color-brand-200: #ffadb1;
+    --color-brand-300: #ff7a80;
+    --color-brand-400: #f0545b;
+    --color-brand-500: #E63946;
+    --color-brand-600: #c92d39;
+    --color-brand-700: #a8222d;
+    --color-brand-800: #8a1b25;
+    --color-brand-900: #6e161e;
+    --color-brand-950: #450d13;
+
+    /* Mustard = #F5B73B */
+    --color-mustard-25:  #fffdf5;
+    --color-mustard-50:  #fffaeb;
+    --color-mustard-100: #fef3c7;
+    --color-mustard-200: #fde68a;
+    --color-mustard-300: #fcd34d;
+    --color-mustard-400: #F5B73B;
+    --color-mustard-500: #e8a020;
+    --color-mustard-600: #c47d0e;
+    --color-mustard-700: #9a5f0a;
+    --color-mustard-800: #7a4a0c;
+    --color-mustard-900: #5f3a0e;
+    --color-mustard-950: #3a2208;
+
+    --color-gray-25: #fcfcfd;
+    --color-gray-50: #f9fafb;
+    --color-gray-100: #f2f4f7;
+    --color-gray-200: #e4e7ec;
+    --color-gray-300: #d0d5dd;
+    --color-gray-400: #98a2b3;
+    --color-gray-500: #667085;
+    --color-gray-600: #475467;
+    --color-gray-700: #344054;
+    --color-gray-800: #1d2939;
+    --color-gray-900: #101828;
+    --color-gray-950: #0c111d;
+    --color-gray-dark: #1a2231;
+
+    --color-orange-25: #fffaf5;
+    --color-orange-50: #fff6ed;
+    --color-orange-100: #ffead5;
+    --color-orange-200: #fddcab;
+    --color-orange-300: #feb273;
+    --color-orange-400: #fd853a;
+    --color-orange-500: #fb6514;
+    --color-orange-600: #ec4a0a;
+    --color-orange-700: #c4320a;
+    --color-orange-800: #9c2a10;
+    --color-orange-900: #7e2410;
+    --color-orange-950: #511c10;
+
+    --color-success-25: #f6fef9;
+    --color-success-50: #ecfdf3;
+    --color-success-100: #d1fadf;
+    --color-success-200: #a6f4c5;
+    --color-success-300: #6ce9a6;
+    --color-success-400: #32d583;
+    --color-success-500: #12b76a;
+    --color-success-600: #039855;
+    --color-success-700: #027a48;
+    --color-success-800: #05603a;
+    --color-success-900: #054f31;
+    --color-success-950: #053321;
+
+    --color-error-25: #fffbfa;
+    --color-error-50: #fef3f2;
+    --color-error-100: #fee4e2;
+    --color-error-200: #fecdca;
+    --color-error-300: #fda29b;
+    --color-error-400: #f97066;
+    --color-error-500: #f04438;
+    --color-error-600: #d92d20;
+    --color-error-700: #b42318;
+    --color-error-800: #912018;
+    --color-error-900: #7a271a;
+    --color-error-950: #55160c;
+
+    --color-warning-25: #fffcf5;
+    --color-warning-50: #fffaeb;
+    --color-warning-100: #fef0c7;
+    --color-warning-200: #fedf89;
+    --color-warning-300: #fec84b;
+    --color-warning-400: #fdb022;
+    --color-warning-500: #f79009;
+    --color-warning-600: #dc6803;
+    --color-warning-700: #b54708;
+    --color-warning-800: #93370d;
+    --color-warning-900: #7a2e0e;
+    --color-warning-950: #4e1d09;
+
+    /* ── Shadows ── */
+    --shadow-theme-md: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+    --shadow-theme-lg: 0px 12px 16px -4px rgba(16, 24, 40, 0.08), 0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+    --shadow-theme-sm: 0px 1px 3px 0px rgba(16, 24, 40, 0.1), 0px 1px 2px 0px rgba(16, 24, 40, 0.06);
+    --shadow-theme-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    --shadow-theme-xl: 0px 20px 24px -4px rgba(16, 24, 40, 0.08), 0px 8px 8px -4px rgba(16, 24, 40, 0.03);
+    --shadow-focus-ring: 0px 0px 0px 4px rgba(230, 57, 70, 0.15);
+
+    /* ── Z-index ── */
+    --z-index-1: 1;
+    --z-index-9: 9;
+    --z-index-99: 99;
+    --z-index-999: 999;
+    --z-index-9999: 9999;
+    --z-index-99999: 99999;
+    --z-index-999999: 999999;
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+
+    body {
+        font-family: var(--font-outfit);
+        background-color: var(--color-gray-50);
+    }
+}
+
+@utility no-scrollbar {
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+@utility menu-item {
+    @apply text-theme-sm relative flex items-center gap-3 rounded-lg px-3 py-2 font-medium;
+}
+
+@utility menu-item-active {
+    @apply bg-brand-50 text-brand-500 dark:bg-brand-500/[0.12] dark:text-brand-400;
+    border-left: 3px solid var(--color-brand-500);
+    padding-left: calc(0.75rem - 3px);
+}
+
+@utility menu-item-inactive {
+    @apply text-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-gray-300;
+    border-left: 3px solid transparent;
+    padding-left: calc(0.75rem - 3px);
+}
+
+@utility menu-item-icon-active {
+    @apply fill-brand-500 dark:fill-brand-400;
+}
+
+@utility menu-item-icon-inactive {
+    @apply fill-gray-500 group-hover:fill-gray-700 dark:fill-gray-400 dark:group-hover:fill-gray-300;
+}
+
+@utility menu-item-arrow {
+    @apply absolute top-1/2 right-2.5 -translate-y-1/2;
+}
+
+@utility menu-item-arrow-active {
+    @apply stroke-brand-500 dark:stroke-brand-400 rotate-180;
+}
+
+@utility menu-item-arrow-inactive {
+    @apply stroke-gray-500 group-hover:stroke-gray-700 dark:stroke-gray-400 dark:group-hover:stroke-gray-300;
+}
+
+@utility menu-dropdown-item {
+    @apply text-theme-sm relative flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium;
+}
+
+@utility menu-dropdown-item-active {
+    @apply bg-brand-50 text-brand-500 dark:bg-brand-500/[0.12] dark:text-brand-400;
+}
+
+@utility menu-dropdown-item-inactive {
+    @apply text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5;
+}
+
+@layer base {
+    .sidebar:hover {
+        width: 290px;
+    }
+    .sidebar:hover .logo {
+        display: flex;
+    }
+    .sidebar:hover .logo-icon {
+        display: none;
+    }
+    .sidebar:hover .sidebar-header {
+        justify-content: space-between;
+    }
+    .sidebar:hover .menu-item-text {
+        display: inline;
+    }
+
+    /* Mustard accent bar at top of sidebar */
+    .sidebar::before {
+        content: '';
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #E63946 0%, #F5B73B 100%);
+        border-radius: 0 0 4px 4px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Simple Datatables — TailAdmin Theme
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Top bar: search kiri, select kanan ── */
+.datatable-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+@media (min-width: 640px) {
+    .datatable-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+/* Dashboard top bar: search rata kanan */
+#table-recent-orders + * .datatable-top,
+.datatable-wrapper:has(#table-recent-orders) .datatable-top {
+    justify-content: flex-end;
+}
+
+.datatable-search {
+    width: 100%;
+}
+@media (min-width: 640px) {
+    .datatable-search {
+        width: auto;
+    }
+}
+
+/* ── Search input ── */
+.datatable-input {
+    display: block;
+    width: 100%;
+    height: 2.25rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-gray-200);
+    background-color: #fff;
+    font-size: 0.875rem;
+    color: var(--color-gray-800);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.datatable-input::placeholder {
+    color: var(--color-gray-400);
+}
+.datatable-input:focus {
+    border-color: var(--color-brand-300);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.12);
+}
+@media (min-width: 640px) {
+    .datatable-input {
+        width: 14rem;
+    }
+}
+.dark .datatable-input {
+    border-color: var(--color-gray-700);
+    background-color: var(--color-gray-900);
+    color: rgba(255,255,255,0.9);
+    color-scheme: dark;
+}
+.dark .datatable-input::placeholder {
+    color: rgba(255,255,255,0.3);
+}
+.dark .datatable-input:focus {
+    border-color: var(--color-brand-800);
+}
+
+/* ── Per-page dropdown ── */
+.datatable-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-gray-500);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.datatable-dropdown label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.datatable-selector {
+    height: 2.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-gray-200);
+    background-color: #fff;
+    font-size: 0.875rem;
+    color: var(--color-gray-700);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.datatable-selector:focus {
+    border-color: var(--color-brand-300);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.12);
+}
+.dark .datatable-selector {
+    border-color: var(--color-gray-700);
+    background-color: var(--color-gray-900);
+    color: rgba(255,255,255,0.9);
+    color-scheme: dark;
+}
+
+/* ── Bottom bar: info kiri, pagination kanan ── */
+.datatable-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+@media (min-width: 640px) {
+    .datatable-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.datatable-info {
+    font-size: 0.875rem;
+    color: var(--color-gray-500);
+}
+.dark .datatable-info {
+    color: var(--color-gray-400);
+}
+
+/* ── Sorter icon ── */
+.datatable-sorter {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    user-select: none;
+}
+.datatable-sorter::after {
+    content: '';
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--color-gray-400);
+    margin-left: 2px;
+    vertical-align: middle;
+    transition: transform 0.15s ease;
+}
+.datatable-ascending .datatable-sorter::after {
+    transform: rotate(180deg);
+    border-top-color: var(--color-brand-500);
+}
+.datatable-descending .datatable-sorter::after {
+    border-top-color: var(--color-brand-500);
+}
+
+/* ── Pagination list ── */
+.datatable-pagination-list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Pagination buttons ── */
+.datatable-pagination-list-item-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-gray-200);
+    background-color: #fff;
+    color: var(--color-gray-600);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.datatable-pagination-list-item-link:hover {
+    background-color: var(--color-gray-50);
+    color: var(--color-gray-800);
+}
+.dark .datatable-pagination-list-item-link {
+    border-color: var(--color-gray-700);
+    background-color: var(--color-gray-900);
+    color: var(--color-gray-400);
+}
+.dark .datatable-pagination-list-item-link:hover {
+    background-color: var(--color-gray-800);
+    color: #fff;
+}
+
+/* Active page */
+.datatable-active .datatable-pagination-list-item-link {
+    border-color: var(--color-brand-500);
+    background-color: var(--color-brand-500);
+    color: #fff;
+}
+.datatable-active .datatable-pagination-list-item-link:hover {
+    background-color: var(--color-brand-600);
+}
+
+/* Disabled (prev/next at boundary) */
+.datatable-disabled .datatable-pagination-list-item-link {
+    cursor: not-allowed;
+    border-color: var(--color-gray-100);
+    background-color: var(--color-gray-50);
+    color: var(--color-gray-300);
+    pointer-events: none;
+}
+.dark .datatable-disabled .datatable-pagination-list-item-link {
+    border-color: var(--color-gray-800);
+    background-color: transparent;
+    color: var(--color-gray-600);
+}
+
+/* Ellipsis */
+.datatable-ellipsis .datatable-pagination-list-item-link {
+    border-color: transparent;
+    background-color: transparent;
+}
+.datatable-ellipsis .datatable-pagination-list-item-link:hover {
+    background-color: transparent;
+}
+
+/* ── Empty / loading states ── */
+.datatable-empty,
+.datatable-loading {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-gray-400);
+}
+.dark .datatable-empty,
+.dark .datatable-loading {
+    color: var(--color-gray-600);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Simple Datatables — Responsive column visibility
+   Best practice: sembunyikan kolom non-esensial di layar kecil,
+   tampilkan bertahap sesuai breakpoint.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Recent Orders (dashboard) ── */
+/* Mobile: tampilkan #, Customer, Status, Aksi */
+#table-recent-orders td:nth-child(2),   /* Meja */
+#table-recent-orders th:nth-child(2),
+#table-recent-orders td:nth-child(4),   /* Items */
+#table-recent-orders th:nth-child(4),
+#table-recent-orders td:nth-child(6),   /* Bayar */
+#table-recent-orders th:nth-child(6),
+#table-recent-orders td:nth-child(7),   /* Waktu */
+#table-recent-orders th:nth-child(7) {
+    display: none;
+}
+/* sm (640px): tampilkan Meja + Total */
+@media (min-width: 640px) {
+    #table-recent-orders td:nth-child(2),
+    #table-recent-orders th:nth-child(2),
+    #table-recent-orders td:nth-child(4),
+    #table-recent-orders th:nth-child(4) {
+        display: table-cell;
+    }
+}
+/* lg (1024px): tampilkan semua */
+@media (min-width: 1024px) {
+    #table-recent-orders td,
+    #table-recent-orders th {
+        display: table-cell;
+    }
+}
+
+/* ── Orders index ── */
+/* Mobile: tampilkan #, Customer, Status, Aksi */
+#table-orders td:nth-child(2),   /* Meja */
+#table-orders th:nth-child(2),
+#table-orders td:nth-child(4),   /* Items */
+#table-orders th:nth-child(4),
+#table-orders td:nth-child(7),   /* Pembayaran */
+#table-orders th:nth-child(7),
+#table-orders td:nth-child(8),   /* Waktu */
+#table-orders th:nth-child(8) {
+    display: none;
+}
+/* sm: tampilkan Meja + Total */
+@media (min-width: 640px) {
+    #table-orders td:nth-child(2),
+    #table-orders th:nth-child(2),
+    #table-orders td:nth-child(5),
+    #table-orders th:nth-child(5) {
+        display: table-cell;
+    }
+}
+/* lg: tampilkan semua */
+@media (min-width: 1024px) {
+    #table-orders td,
+    #table-orders th {
+        display: table-cell;
+    }
+}
+
+/* ── Payments index ── */
+/* Mobile: tampilkan Order, Jumlah, Status, Aksi */
+#table-payments td:nth-child(1),   /* Midtrans Order ID */
+#table-payments th:nth-child(1),
+#table-payments td:nth-child(4),   /* Metode */
+#table-payments th:nth-child(4),
+#table-payments td:nth-child(6),   /* Waktu */
+#table-payments th:nth-child(6) {
+    display: none;
+}
+/* ── sm: tampilkan Metode ── */
+@media (min-width: 640px) {
+    #table-payments td:nth-child(4),
+    #table-payments th:nth-child(4) {
+        display: table-cell;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Simple Datatables — Responsive Scroll Fix
+   Memastikan search bar, per-page select, dan pagination tetap statis
+   sementara hanya area tabel yang bisa di-scroll horizontal.
+───────────────────────────────────────────────────────────────────────────── */
+.datatable-wrapper .datatable-container {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    margin: 1rem 0;
+}
+
+.datatable-top,
+.datatable-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.5rem 0;
+}
+
+@media (min-width: 640px) {
+    .datatable-top,
+    .datatable-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.datatable-dropdown,
+.datatable-search {
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .datatable-dropdown,
+    .datatable-search {
+        width: auto;
+    }
+}
+
+.datatable-search .datatable-input {
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .datatable-search .datatable-input {
+        width: auto;
+    }
+}
+
+
+/* Force static controls */
+.datatable-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.datatable-top {
+    order: 1;
+}
+
+.datatable-container {
+    order: 2;
+}
+
+.datatable-bottom {
+    order: 3;
+}
+
+/* lg: tampilkan semua */
+@media (min-width: 1024px) {
+    #table-payments td,
+    #table-payments th {
+        display: table-cell;
+    }
+}
+
+/* ── Articles index ── */
+/* Mobile: tampilkan Judul, Status, Aksi */
+#table-articles td:nth-child(2),   /* Kategori */
+#table-articles th:nth-child(2),
+#table-articles td:nth-child(4),   /* Views */
+#table-articles th:nth-child(4),
+#table-articles td:nth-child(5),   /* Tanggal */
+#table-articles th:nth-child(5) {
+    display: none;
+}
+/* sm: tampilkan Kategori + Tanggal */
+@media (min-width: 640px) {
+    #table-articles td:nth-child(2),
+    #table-articles th:nth-child(2),
+    #table-articles td:nth-child(5),
+    #table-articles th:nth-child(5) {
+        display: table-cell;
+    }
+}
+/* lg: tampilkan semua */
+@media (min-width: 1024px) {
+    #table-articles td,
+    #table-articles th {
+        display: table-cell;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Print styles — hanya tabel yang dicetak, semua UI chrome disembunyikan
+───────────────────────────────────────────────────────────────────────────── */
+@media print {
+    /* Sembunyikan semua chrome UI */
+    aside,
+    header,
+    .datatable-top,
+    .datatable-bottom,
+    [id^="btn-export"],
+    [id^="btn-print"],
+    .mb-6.flex.flex-wrap,   /* filter tabs pesanan */
+    nav {
+        display: none !important;
+    }
+
+    /* Paksa main content full width */
+    body,
+    main,
+    .flex-1 {
+        width: 100% !important;
+        overflow: visible !important;
+    }
+
+    /* Tabel tampil penuh tanpa overflow */
+    .overflow-x-auto,
+    .datatable-container {
+        overflow: visible !important;
+    }
+
+    /* Semua kolom yang disembunyikan untuk responsive — tampilkan saat print */
+    #table-recent-orders td,
+    #table-recent-orders th,
+    #table-orders td,
+    #table-orders th,
+    #table-payments td,
+    #table-payments th,
+    #table-articles td,
+    #table-articles th {
+        display: table-cell !important;
+    }
+
+    /* Sembunyikan kolom Aksi saat print */
+    #table-orders td:last-child,
+    #table-orders th:last-child,
+    #table-payments td:last-child,
+    #table-payments th:last-child,
+    #table-articles td:last-child,
+    #table-articles th:last-child {
+        display: none !important;
+    }
+
+    /* Border dan warna tabel tetap terlihat */
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 11px;
+    }
+    th, td {
+        border: 1px solid #e4e7ec;
+        padding: 6px 10px;
+    }
+    th {
+        background-color: #f9fafb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Judul halaman */
+    .rounded-2xl {
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
